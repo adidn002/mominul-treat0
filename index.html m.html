@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>নতুন ব্যবসার শুভেচ্ছা! 🚀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#DDF5E8; --ink:#0B3B2E; --card:#FFFFFF; --gold:#FFB703; --gold-ink:#3A2600; --soft:#C3EBD6;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#082820; --ink:#DDF5E8; --card:#10382D; --gold:#FFC93C; --gold-ink:#2E1F00; --soft:#1B4A3B;}
+}
+:root[data-theme="dark"]{--bg:#082820; --ink:#DDF5E8; --card:#10382D; --gold:#FFC93C; --gold-ink:#2E1F00; --soft:#1B4A3B;}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;display:grid;place-items:center;padding:16px;overflow-x:hidden}
+.card{background:var(--card);border-radius:28px;padding:30px 22px;max-width:460px;width:100%;text-align:center;box-shadow:0 10px 0 var(--ink)}
+.big{font-size:84px;line-height:1;display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-5deg)}}
+h1{font-size:clamp(28px,7.5vw,38px);line-height:1.2;margin:12px 0 8px}
+p{font-size:18px;line-height:1.6;margin:0 0 18px}
+.ask{font-size:22px;font-weight:700;margin-bottom:16px}
+.btns{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:64px}
+button{font:inherit;font-weight:700;font-size:18px;border:3px solid var(--ink);border-radius:999px;padding:12px 22px;cursor:pointer;color:var(--ink);background:var(--soft)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#yes{background:var(--gold);color:var(--gold-ink);transition:transform .2s}
+#no{transition:left .25s ease,top .25s ease;z-index:5}
+.pop{position:fixed;z-index:20;pointer-events:none;font-weight:700;font-size:20px;white-space:nowrap;background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:4px 12px;animation:pop 1.3s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translateY(6px) scale(.6)}15%{opacity:1;transform:translateY(0) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translateY(-34px) scale(1)}}
+#step2{display:none}
+#d5{background:var(--gold);color:var(--gold-ink)}
+#home{transition:left .25s ease,top .25s ease;z-index:5}
+#result{display:none}
+#result h2{font-size:30px;margin:8px 0}
+.bit{position:fixed;top:-20px;width:10px;height:14px;z-index:10;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion: reduce){.big{animation:none}.bit{display:none}#no{transition:none}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div id="ask">
+    <div class="big" aria-hidden="true">🚀</div>
+    <h1 id="title"></h1>
+    <p>নতুন ব্যবসার জন্য অনেক অনেক শুভেচ্ছা আর ভালোবাসা! 🎉<br>আল্লাহ করুক, তোর ব্যবসা দিনদিন অনেক বড় হোক। 💰</p>
+    <div class="ask">কিন্তু ট্রিট দিবি তো? 🍕</div>
+    <div class="btns">
+      <button id="yes" type="button">হ্যাঁ, দেবো! 🎁</button>
+      <button id="no" type="button">না, দেবো না 😏</button>
+    </div>
+  </div>
+  <div id="step2">
+    <div class="big" aria-hidden="true">📅</div>
+    <h1>ঠিক আছে! কবে দিবি?</h1>
+    <p>একটা অপশন বেছে নে 😄</p>
+    <div class="btns">
+      <button id="d5" type="button">৫ ডিসেম্বর ২০২৬-এ দেবো 📅</button>
+      <button id="home" type="button">বাড়িতে আসলে দেবো 🏠</button>
+    </div>
+  </div>
+  <div id="result">
+    <div class="big" aria-hidden="true">🥳</div>
+    <h2>ইয়াহু! ট্রিট পাকা! 🎉</h2>
+    <p>ট্রিট পাকা। নতুন ব্যবসার জন্য আবারও অনেক শুভকামনা! 🚀</p>
+  </div>
+</main>
+<script>
+// এখানে বন্ধুর নাম বদলাও
+const NAME = "মমিনুল";
+document.getElementById("title").textContent = "শুভকামনা, " + NAME + "!";
+
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+let scale = 1;
+const TAUNTS = ["কিপটা! 🤏", "হাড়কিপটা! 🥶", "মহাকৃপণ! 🪙", "ট্রিট ফাঁকি! 🙈", "পয়সা বাঁচাস? 💸", "কিপটামি ছাড়! 😤", "ধরা খাইছিস! 😜", "কিপ্টে বাবা! 🤑"];
+let ti = 0, lastTaunt = 0;
+function taunt(r){
+  const now = Date.now();
+  if (now - lastTaunt < 400) return;
+  lastTaunt = now;
+  const s = document.createElement("div");
+  s.className = "pop";
+  s.textContent = TAUNTS[ti++ % TAUNTS.length];
+  s.style.left = Math.max(8, Math.min(r.left, innerWidth - 170)) + "px";
+  s.style.top = Math.max(8, r.top) + "px";
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 1400);
+}
+
+function overlaps(x, y, w, h, r){
+  return x < r.right + 20 && x + w > r.left - 20 && y < r.bottom + 20 && y + h > r.top - 20;
+}
+
+function dodge(e){
+  if (e) e.preventDefault();
+  const pad = 10, w = no.offsetWidth, h = no.offsetHeight;
+  const cur = no.getBoundingClientRect();
+  const yr = yes.getBoundingClientRect();
+  taunt(cur);
+  const maxX = Math.max(pad, innerWidth - w - pad);
+  const maxY = Math.max(pad, innerHeight - h - pad);
+  let x, y, t = 0;
+  do {
+    x = pad + Math.random() * (maxX - pad);
+    y = pad + Math.random() * (maxY - pad);
+    t++;
+  } while (t < 40 && (Math.hypot(x - cur.left, y - cur.top) < 140 || overlaps(x, y, w, h, yr)));
+  no.style.position = "fixed";
+  no.style.left = x + "px";
+  no.style.top = y + "px";
+  scale = Math.min(scale + 0.06, 1.5);
+  yes.style.transform = "scale(" + scale + ")";
+}
+
+["pointerenter", "pointerdown", "mouseover", "focus"].forEach(t => no.addEventListener(t, dodge));
+no.addEventListener("touchstart", dodge, { passive: false });
+no.addEventListener("click", e => { e.preventDefault(); dodge(); });
+
+function confetti(){
+  const colors = ["#FFB703", "#14A06B", "#FF4F81", "#7B5CFF", "#2EC4B6"];
+  for (let i = 0; i < 90; i++){
+    const b = document.createElement("div");
+    b.className = "bit";
+    b.style.left = Math.random() * 100 + "vw";
+    b.style.background = colors[i % colors.length];
+    b.style.animationDuration = 2 + Math.random() * 2.5 + "s";
+    b.style.animationDelay = Math.random() * 0.8 + "s";
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 5500);
+  }
+}
+
+yes.addEventListener("click", () => {
+  document.getElementById("ask").style.display = "none";
+  no.style.display = "none";
+  document.getElementById("step2").style.display = "block";
+  document.title = "কবে দিবি? 📅";
+
+});
+// দ্বিতীয় ধাপ: ৫ তারিখ / বাড়িতে আসলে
+const home = document.getElementById("home");
+const d5 = document.getElementById("d5");
+const TAUNTS2 = ["বাড়ি অনেক দূর! 🛣️", "ঠিকানা ভুল! 🗺️", "ফ্রিজ খালি! 🥲", "চালাকি করিস না! 😏", "ঢুকতে দেবো না! 🚪", "এত সহজ না! 🙅", "আগে ৫ ডিসেম্বর! 📅", "কিপটামি! 🤏"];
+let hi = 0, lastH = 0;
+function showPop(r, text){
+  const s = document.createElement("div");
+  s.className = "pop";
+  s.textContent = text;
+  s.style.left = Math.max(8, Math.min(r.left, innerWidth - 190)) + "px";
+  s.style.top = Math.max(8, r.top) + "px";
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 1400);
+}
+function runHome(e){
+  if (e) e.preventDefault();
+  const pad = 10, w = home.offsetWidth, h = home.offsetHeight;
+  const cur = home.getBoundingClientRect();
+  const dr = d5.getBoundingClientRect();
+  const now = Date.now();
+  if (now - lastH > 400) { lastH = now; showPop(cur, TAUNTS2[hi++ % TAUNTS2.length]); }
+  const maxX = Math.max(pad, innerWidth - w - pad);
+  const maxY = Math.max(pad, innerHeight - h - pad);
+  let x, y, t = 0;
+  do {
+    x = pad + Math.random() * (maxX - pad);
+    y = pad + Math.random() * (maxY - pad);
+    t++;
+  } while (t < 40 && (Math.hypot(x - cur.left, y - cur.top) < 140 || overlaps(x, y, w, h, dr)));
+  home.style.position = "fixed";
+  home.style.left = x + "px";
+  home.style.top = y + "px";
+}
+["pointerenter", "pointerdown", "mouseover", "focus"].forEach(t => home.addEventListener(t, runHome));
+home.addEventListener("touchstart", runHome, { passive: false });
+home.addEventListener("click", e => { e.preventDefault(); runHome(); });
+
+d5.addEventListener("click", () => {
+  document.getElementById("step2").style.display = "none";
+  home.style.display = "none";
+  document.querySelector("#result p").innerHTML = "ট্রিট পাকা, ৫ ডিসেম্বর ২০২৬! তারিখটা ভুলিস না কিন্তু! 😄<br><br>নতুন ব্যবসার জন্য আবারও অনেক অনেক শুভকামনা! আল্লাহ তোর ব্যবসায় অনেক বরকত দিক। 🤲💰<br><br>— তোর বন্ধু ❤️";
+  document.getElementById("result").style.display = "block";
+  document.title = "ট্রিট পাকা! 🎉";
+  confetti();
+});
+</script>
+</body>
+</html>
